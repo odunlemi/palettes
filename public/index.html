@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compatibility Mixer ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <main class="app">
+
+    <!-- ── FORM SECTION ── -->
+    <section class="form-section">
+      <div class="hero-text">
+        <span class="tag">Color · Dates · Magic</span>
+        <h1>Compatibility<br/><em>Mixer</em></h1>
+        <p>Two birthdates. Two palettes. One combined result.</p>
+      </div>
+
+      <div class="form-card">
+        <div class="inputs-row">
+
+          <div class="person-block">
+            <label class="person-label" for="name1">Person One</label>
+            <input class="input" type="text" id="name1" placeholder="Name" autocomplete="off" />
+            <input class="input" type="date" id="date1" />
+          </div>
+
+          <div class="divider-plus">+</div>
+
+          <div class="person-block">
+            <label class="person-label" for="name2">Person Two</label>
+            <input class="input" type="text" id="name2" placeholder="Name" autocomplete="off" />
+            <input class="input" type="date" id="date2" />
+          </div>
+
+        </div>
+
+        <button class="mix-btn" id="mix-btn">
+          <span class="btn-text">Mix Palettes</span>
+          <span class="btn-icon">✦</span>
+        </button>
+
+        <p class="error-msg" id="error-msg"></p>
+      </div>
+    </section>
+
+    <!-- ── RESULTS SECTION ── -->
+    <section class="results-section" id="results-section" hidden>
+
+      <!-- Screenshot card -->
+      <div class="card" id="card">
+
+        <!-- Card header gradient — set via JS -->
+        <div class="card-header" id="card-header">
+          <div class="card-header-label">✦ Compatibility Mixer</div>
+          <div class="card-header-date" id="card-header-date"></div>
+        </div>
+
+        <!-- Compatibility score -->
+        <div class="score-block" id="score-block">
+          <div class="score-emoji" id="score-emoji"></div>
+          <div class="score-number"><span id="score-count">0</span>%</div>
+          <div class="score-label" id="score-label"></div>
+          <div class="score-desc" id="score-desc"></div>
+        </div>
+
+        <!-- Two person columns -->
+        <div class="persons-row">
+
+          <div class="person-card" id="person-card-1">
+            <div class="person-swatch-big" id="swatch-big-1"></div>
+            <div class="person-name" id="person-name-1"></div>
+            <div class="person-date" id="person-date-1"></div>
+            <div class="palette-section">
+              <div class="palette-label">Complementary</div>
+              <div class="swatches" id="swatches-1-comp"></div>
+              <div class="palette-label">Analogous</div>
+              <div class="swatches" id="swatches-1-ana"></div>
+              <div class="palette-label">Triadic</div>
+              <div class="swatches" id="swatches-1-tri"></div>
+            </div>
+          </div>
+
+          <div class="person-card" id="person-card-2">
+            <div class="person-swatch-big" id="swatch-big-2"></div>
+            <div class="person-name" id="person-name-2"></div>
+            <div class="person-date" id="person-date-2"></div>
+            <div class="palette-section">
+              <div class="palette-label">Complementary</div>
+              <div class="swatches" id="swatches-2-comp"></div>
+              <div class="palette-label">Analogous</div>
+              <div class="swatches" id="swatches-2-ana"></div>
+              <div class="palette-label">Triadic</div>
+              <div class="swatches" id="swatches-2-tri"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Combined palette -->
+        <div class="combined-section">
+          <div class="combined-title">Combined Palette</div>
+          <div class="combined-palettes">
+            <div>
+              <div class="palette-label">Complementary</div>
+              <div class="swatches" id="combined-comp"></div>
+            </div>
+            <div>
+              <div class="palette-label">Analogous</div>
+              <div class="swatches" id="combined-ana"></div>
+            </div>
+            <div>
+              <div class="palette-label">Triadic</div>
+              <div class="swatches" id="combined-tri"></div>
+            </div>
+            <div>
+              <div class="palette-label">Monochromatic</div>
+              <div class="swatches" id="combined-mono"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- /card -->
+
+      <button class="reset-btn" id="reset-btn">← Mix Again</button>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
